@@ -1,0 +1,6 @@
+import { CreateUserDTO } from "../../DTOs/createUser.dto";
+import { IUser } from "../../models/user.model";
+
+export interface IUserService{
+    registerUser(dto:CreateUserDTO):Promise<{user:Partial<IUser>}>;
+}
