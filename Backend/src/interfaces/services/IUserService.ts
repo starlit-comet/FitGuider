@@ -1,5 +1,5 @@
-import { LoginUserDTO } from "@/DTOs/loginUser.dto";
-import { CreateUserDTO } from "../../DTOs/createUser.dto";
+import { LoginUserDTO } from "@/DTOs/user/loginUser.dto";
+import { CreateUserDTO } from "../../DTOs/user/createUser.dto";
 import { IUser } from "../../models/user.model";
 
 export interface IUserService{

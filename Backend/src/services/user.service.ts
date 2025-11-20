@@ -1,11 +1,11 @@
 import { IUserService } from "../interfaces/services/IUserService";
-import { CreateUserDTO } from "../DTOs/createUser.dto";
-import { IUserRepository } from "../interfaces/repositories/IUserRepository";
+import { CreateUserDTO } from "../DTOs/user/createUser.dto";
+import { IUserRepository } from "../interfaces/repositories/user/IUserRepository";
 import { HttpError } from "../utils/httpError";
 
 import bcrypt from 'bcryptjs'
 import { IUser } from "../models/user.model";
-import { LoginUserDTO } from "@/DTOs/loginUser.dto";
+import { LoginUserDTO } from "@/DTOs/user/loginUser.dto";
 import JwtUtils from '../utils/jwt'
 
 export class UserService implements IUserService {

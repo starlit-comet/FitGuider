@@ -1,5 +1,5 @@
-import { IUserRepository } from "../interfaces/repositories/IUserRepository";
-import { CreateUserDTO } from "../DTOs/createUser.dto";
+import { IUserRepository } from "../interfaces/repositories/user/IUserRepository";
+import { CreateUserDTO } from "../DTOs/user/createUser.dto";
 import { UserModel, IUser } from "../models/user.model";
 
 export class UserRepository implements IUserRepository {

@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { IUserService } from "../interfaces/services/IUserService";
-import { CreateUserDTO } from "../DTOs/createUser.dto";
-import { LoginUserDTO } from "@/DTOs/loginUser.dto";
+import { CreateUserDTO } from "../DTOs/user/createUser.dto";
+import { LoginUserDTO } from "@/DTOs/user/loginUser.dto";
 
 export class AuthController {
     private userService: IUserService;

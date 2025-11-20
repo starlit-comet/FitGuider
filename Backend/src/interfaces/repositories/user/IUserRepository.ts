@@ -1,5 +1,5 @@
-import { CreateUserDTO } from "../../DTOs/createUser.dto";
-import { IUser } from "../../models/user.model";
+import { CreateUserDTO } from "../../../DTOs/user/createUser.dto";
+import { IUser } from "../../../models/user.model";
 
 export interface IUserRepository{
     create(data:CreateUserDTO):Promise<IUser>;
