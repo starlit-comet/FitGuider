@@ -5,6 +5,8 @@ import { HttpError } from "../utils/httpError";
 
 import bcrypt from 'bcryptjs'
 import { IUser } from "../models/user.model";
+import { LoginUserDTO } from "@/DTOs/loginUser.dto";
+import JwtUtils from '../utils/jwt'
 
 export class UserService implements IUserService {
     private userRepo: IUserRepository;
@@ -34,5 +36,23 @@ export class UserService implements IUserService {
         }
 
         return { user: safeUser }
+    }
+    async login(dto: LoginUserDTO): Promise<{ user: Partial<IUser>;token:string }> {
+        const existing = await this.userRepo.findByEmail(dto.email)
+        if(!existing) throw new HttpError(401,'Email not found')
+        const passwordMatch = await bcrypt.compare(dto.password,existing.password)
+        if(!passwordMatch) throw new HttpError(401,'Invalid Password')
+        const loggedUser = {
+        id:existing._id,
+        name:existing.name,
+        email:existing.email,
+        createdAt:existing.createdAt
+        }
+        const token = JwtUtils.generateToken({
+            userId:loggedUser.id.toString(),
+            email:loggedUser.email,
+            name:loggedUser.name
+        })
+        return {user:loggedUser,token}
     }
 }
