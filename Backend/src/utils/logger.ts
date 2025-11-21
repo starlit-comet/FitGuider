@@ -7,3 +7,6 @@ const error = (message: string, ...args: any[]) => {
 };
 
 export default { info, error };
+// write into log files
+
+// get request to get all users emailid and name

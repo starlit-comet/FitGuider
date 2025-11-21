@@ -34,7 +34,6 @@ export class UserService implements IUserService {
             password: created.password,
             createdAt: created.createdAt,
         }
-
         return { user: safeUser }
     }
     async login(dto: LoginUserDTO): Promise<{ user: Partial<IUser>;token:string }> {
@@ -54,5 +53,9 @@ export class UserService implements IUserService {
             name:loggedUser.name
         })
         return {user:loggedUser,token}
+    }
+    async  getUsers(): Promise<{ users: Partial<IUser>[]; }> {
+        const result = await this.userRepo.getUsers()
+        return {users:result}
     }
 }

@@ -9,4 +9,5 @@ const authController = container.resolveAuthController();
 
 router.post('/signup',signupValidator,handleValidation,authController.register);
 router.post('/signin',signinValidator,handleValidation,authController.login)
+router.get('/getUsers',authController.getUsers)
 export default router;

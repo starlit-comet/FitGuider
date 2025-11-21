@@ -12,4 +12,9 @@ export class UserRepository implements IUserRepository {
         return UserModel.findOne({ email }).exec();
     }
 
+    async getUsers():Promise<IUser[]>{
+        const users= await UserModel.find().exec();
+        return users
+    }
+
 }
