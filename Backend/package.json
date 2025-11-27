@@ -12,7 +12,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "dev": "nodemon --watch ./src --exec ts-node src/server"
-  },
+  }  ,
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.2.3",

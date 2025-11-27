@@ -1,9 +1,9 @@
 import { UserRepository } from "./repositories/user.repository";
 import { UserService } from "./services/user.service";
-import { AuthController } from "./controllers/auth.controller";
+import { AuthController } from "./controllers/User/auth.controller";
 import { TrainerRepository } from "./repositories/trainer.repository";
 import { TrainerService } from "./services/trainer.service";
-import { TrainerController } from "./controllers/trainer.controller";
+import { TrainerController } from "./controllers/Trainer/trainer.controller";
 
 
 const userRepository = new UserRepository();

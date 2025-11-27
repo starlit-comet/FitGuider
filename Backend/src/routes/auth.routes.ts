@@ -1,5 +1,5 @@
 import {Router} from 'express'
-import { AuthController } from '../controllers/auth.controller'
+import { AuthController } from '../controllers/User/auth.controller'
 import { signinValidator, signupValidator } from '../validators/auth.validator'
 import { handleValidation } from '../middlewares/validation.middleware'
 import  container from '../container'

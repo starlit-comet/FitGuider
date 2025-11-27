@@ -2,7 +2,7 @@ import { IUserService } from "../interfaces/services/IUserService";
 import { CreateUserDTO } from "../DTOs/user/createUser.dto";
 import { IUserRepository } from "../interfaces/repositories/user/IUserRepository";
 import { HttpError } from "../utils/httpError";
-
+import { HTTP_STATUS } from "../common/constants/httpStatus";
 import bcrypt from 'bcryptjs'
 import { IUser } from "../models/user.model";
 import { LoginUserDTO } from "@/DTOs/user/loginUser.dto";
@@ -19,7 +19,7 @@ export class UserService implements IUserService {
     async registerUser(dto: CreateUserDTO): Promise<{ user: Partial<IUser>; }> {
         const existing = await this.userRepo.findByEmail(dto.email)
         if (existing) {
-            throw new HttpError(409, 'Email Already exists')
+            throw new HttpError(HTTP_STATUS.CONFLICT, 'Email Already exists')
         }
         const hashed = await bcrypt.hash(dto.password, this.saltRounds)
         const created = await this.userRepo.create({
@@ -39,9 +39,9 @@ export class UserService implements IUserService {
     }
     async login(dto: LoginUserDTO): Promise<{ user: Partial<IUser>;token:string }> {
         const existing = await this.userRepo.findByEmail(dto.email)
-        if(!existing) throw new HttpError(401,'Email not found')
+        if(!existing) throw new HttpError(HTTP_STATUS.UNAUTHORIZED,'Email not found')
         const passwordMatch = await bcrypt.compare(dto.password,existing.password)
-        if(!passwordMatch) throw new HttpError(401,'Invalid Password')
+        if(!passwordMatch) throw new HttpError(HTTP_STATUS.UNAUTHORIZED,'Invalid Password')
         const loggedUser = {
         id:existing._id,
         name:existing.name,
